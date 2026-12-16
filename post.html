@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="om">
 <head>
     <meta name="robots" content="index, follow" />
@@ -133,6 +133,9 @@
         .au-or { display: flex; align-items: center; gap: 14px; margin: 22px 0 16px; font-size: 14px; color: var(--au-text); }
         .au-or::before, .au-or::after { content: ''; flex: 1; height: 1px; background: var(--au-line); }
         .au-social { width: 100%; height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; background: transparent; color: var(--au-text); border: 1px solid #8a8a8a; border-radius: 50px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
+
+        #post-content a { color: #4ade80; text-decoration: underline; }
+        body.light-mode #post-content a { color: #0b6b4a; }
 
         /* === PHOTO CREDIT CARD === */
         #post-image-container.photo-card { background: #262626; border-radius: 20px; padding: 14px; margin: 6px 0 20px; }
@@ -347,14 +350,24 @@
             let t = String(raw || '');
             // 1) Backslash escape (\<, \*, \_ ...) gara qubee idileetti deebisa
             t = t.replace(/\\([\\`*_{}\[\]()#+\-.!<>|~])/g, '$1');
-            // 2) `code`
+            // 2) [text](url) -> link (dursa; URL keessatti _ fi * akka hin jijjiirramneef)
+            const links = [];
+            t = t.replace(/\[([^\]]+)\]\(\s*([^)\s]+)\s*\)/g, (m, text, url) => {
+                if (!/^(https?:|mailto:|tel:|\/|#)/i.test(url)) url = 'https://' + url;
+                const safe = url.replace(/"/g, '%22');
+                links.push('<a href="' + safe + '" target="_blank" rel="noopener noreferrer">' + text + '</a>');
+                return '\u0000L' + (links.length - 1) + '\u0000';
+            });
+            // 3) `code`
             t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
-            // 3) **bold**
+            // 4) **bold**
             t = t.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-            // 4) *italic* fi _italic_
+            // 5) *italic* fi _italic_
             t = t.replace(/(^|[^*\w])\*(?=\S)([^*\n]*?\S)\*(?![*\w])/g, '$1<i>$2</i>');
             t = t.replace(/(^|[^\w])_(?=\S)([^_\n]*?\S)_(?!\w)/g, '$1<i>$2</i>');
-            // 5) sarara haaraa
+            // 6) Link deebisi
+            t = t.replace(/\u0000L(\d+)\u0000/g, (m, i) => links[i]);
+            // 7) sarara haaraa
             return t.replace(/\n/g, '<br>');
         }
 
@@ -380,8 +393,9 @@
 
         function renderPhotoCredit(post) {
             const c = getPhotoCredit(post);
+            // Source text, Photographer fi License hin mul'isu; "view original" qofa
             const safeUrl = /^https?:\/\//i.test(c.url) ? c.url : '';
-            if (!c.photographer && !c.source && !safeUrl && !c.license) return;
+            if (!safeUrl) return;
 
             const container = document.getElementById('post-image-container');
             if (!container) return;
@@ -389,31 +403,14 @@
 
             const box = document.createElement('div');
             box.className = 'photo-credit';
-
-            if (c.photographer) {
-                const p = document.createElement('p');
-                p.textContent = 'Photo: ' + c.photographer;
-                box.appendChild(p);
-            }
-            if (c.source || safeUrl) {
-                const p = document.createElement('p');
-                p.appendChild(document.createTextNode('Source: ' + (c.source || '')));
-                if (safeUrl) {
-                    if (c.source) p.appendChild(document.createTextNode(' · '));
-                    const a = document.createElement('a');
-                    a.href = safeUrl;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    a.textContent = 'view original';
-                    p.appendChild(a);
-                }
-                box.appendChild(p);
-            }
-            if (c.license) {
-                const p = document.createElement('p');
-                p.textContent = 'License: ' + c.license;
-                box.appendChild(p);
-            }
+            const p = document.createElement('p');
+            const a = document.createElement('a');
+            a.href = safeUrl;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = 'view original';
+            p.appendChild(a);
+            box.appendChild(p);
             container.appendChild(box);
         }
 
