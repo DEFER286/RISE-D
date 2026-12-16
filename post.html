@@ -1,4 +1,4 @@
-here<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="om">
 <head>
     <meta name="robots" content="index, follow" />
@@ -393,9 +393,9 @@ here<!DOCTYPE html>
 
         function renderPhotoCredit(post) {
             const c = getPhotoCredit(post);
-            // Source text, Photographer fi License hin mul'isu; "view original" qofa
+            // view original + License qofa mul'isa (Source fi Photographer hin mul'isu)
             const safeUrl = /^https?:\/\//i.test(c.url) ? c.url : '';
-            if (!safeUrl) return;
+            if (!safeUrl && !c.license) return;
 
             const container = document.getElementById('post-image-container');
             if (!container) return;
@@ -403,14 +403,22 @@ here<!DOCTYPE html>
 
             const box = document.createElement('div');
             box.className = 'photo-credit';
-            const p = document.createElement('p');
-            const a = document.createElement('a');
-            a.href = safeUrl;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.textContent = 'view original';
-            p.appendChild(a);
-            box.appendChild(p);
+
+            if (safeUrl) {
+                const p = document.createElement('p');
+                const a = document.createElement('a');
+                a.href = safeUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = 'view original';
+                p.appendChild(a);
+                box.appendChild(p);
+            }
+            if (c.license) {
+                const p = document.createElement('p');
+                p.textContent = 'License: ' + c.license;
+                box.appendChild(p);
+            }
             container.appendChild(box);
         }
 
