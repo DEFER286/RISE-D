@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const BASE_URL = 'https://rise-d.vercel.app';
+const BASE_URL = 'https://imalakoo.vercel.app';
 const today = new Date().toISOString().split('T')[0];
 
 const categories = [
