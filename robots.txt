@@ -8,4 +8,4 @@ Disallow: /admin/
 Disallow: /config/
 
 # Sitemap location
-Sitemap: https://rise-d.vercel.app/sitemap.xml
+Sitemap: https://imalakoo.vercel.app/sitemap.xml
