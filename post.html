@@ -139,8 +139,17 @@
         #post-content ol, #post-content ul { margin: 0 0 1.1em; padding-left: 1.4em; }
         #post-content li { margin-bottom: 0.5em; }
         #post-content blockquote { margin: 0 0 1.1em; padding: 4px 14px; border-left: 3px solid #4ade80; opacity: 0.9; }
-        #post-content a { color: #4ade80; text-decoration: underline; }
-        body.light-mode #post-content a { color: #0b6b4a; }
+        #post-content a {
+            color: #4ade80;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(74, 222, 128, 0.5);
+            font-weight: 600;
+        }
+        #post-content a:hover { text-decoration-color: #4ade80; }
+        body.light-mode #post-content a { color: #0b6b4a; text-decoration-color: rgba(11, 107, 74, 0.5); }
+        body.light-mode #post-content a:hover { text-decoration-color: #0b6b4a; }
 
         /* === PHOTO CREDIT CARD === */
         #post-image-container.photo-card { background: #262626; border-radius: 20px; padding: 14px; margin: 6px 0 20px; }
