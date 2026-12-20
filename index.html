@@ -59,6 +59,10 @@ body {
   color: #ffffff;
   scroll-behavior: smooth;
   overflow-x: hidden;
+  min-height: 100vh;   /* fallback */
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* NAVBAR */
@@ -83,13 +87,13 @@ nav {
 
 /* HERO */
 .hero {
-  min-height: 100vh;
+  flex: 1 0 auto;      /* bakka footer'n hafe hunda guuta, footer screen irratti mul'ata */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 100px 24px 60px;
+  padding: 90px 24px 32px; /* nav (~58px) irraa ol ta'ee qabiyyee giddu galeessa godha */
   box-sizing: border-box;
   background: #020617;
 }
@@ -132,6 +136,7 @@ nav {
 
 /* FOOTER */
 footer {
+  flex-shrink: 0;
   background: #0d0d0d;
   text-align: center;
   padding: 30px 20px;
@@ -159,7 +164,7 @@ footer a:hover { opacity: 0.75; }
 
 <!-- HERO -->
 <section class="hero">
-  <h1>🔥 IMALA KOO — DESIGN YOUR FUTURE</h1>
+  <h1>— IMALA KOO — DESIGN YOUR FUTURE</h1>
   <p>"TARKAANFI TOKKO FUDHU.. MILKAA'INNI SI EEGA Jira"</p>
   <a href="/home.html" class="btn">🚀 Get Started</a>
 </section>
