@@ -377,7 +377,11 @@
 
         // Block-level markdown: paragraph, tarree lakkoofsaan (1. 2. 3.), tarree (- *), mata-duree (#), quote (>)
         function renderPostBody(raw) {
-            const lines = String(raw || '').replace(/\r\n?/g, '\n').split('\n');
+            // Admin editor yeroo tokko tokko sarara haaraa gara "&#10;" jijjiira: kana deebisna
+            const lines = String(raw || '')
+                .replace(/&#0*10;|&#x0*a;|&NewLine;/gi, '\n')
+                .replace(/\r\n?|\u2028|\u2029/g, '\n')
+                .split('\n');
             const out = [];
             let para = [];
             let list = null; // {type:'ol'|'ul', start:n, items:[]}
